@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>廚師職位面試題目 | Chef Position Interview Questions</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Helvetica Neue', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+        min-height: 100vh;
+        padding: 20px;
+        color: #2c3e50;
+    }
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+    }
+    .header h1 {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+    .header p {
+        opacity: 0.9;
+        font-size: 15px;
+    }
+    .lang-toggle {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px;
+        background: #f8f9fb;
+        border-bottom: 1px solid #e8ecf1;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    .lang-btn {
+        padding: 8px 20px;
+        border: 2px solid #667eea;
+        background: white;
+        color: #667eea;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s;
+    }
+    .lang-btn.active {
+        background: #667eea;
+        color: white;
+    }
+    .lang-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+    .category-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 15px 25px;
+        background: #fafbfc;
+        border-bottom: 1px solid #e8ecf1;
+    }
+    .cat-btn {
+        padding: 6px 14px;
+        background: white;
+        border: 1px solid #d1d9e6;
+        border-radius: 20px;
+        font-size: 13px;
+        cursor: pointer;
+        color: #5a6c7d;
+        transition: all 0.2s;
+    }
+    .cat-btn.active {
+        background: #2c3e50;
+        color: white;
+        border-color: #2c3e50;
+    }
+    .questions-list {
+        padding: 25px;
+    }
+    .question-card {
+        background: white;
+        border: 1px solid #e8ecf1;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+    .question-card:hover {
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        transform: translateY(-2px);
+    }
+    .question-header {
+        padding: 18px 22px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: #fafbfc;
+    }
+    .q-number {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+    .q-title {
+        flex: 1;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+    .q-meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .badge {
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-weight: 600;
+    }
+    .badge-type-mc { background: #e3f2fd; color: #1976d2; }
+    .badge-type-sit { background: #fff3e0; color: #f57c00; }
+    .badge-type-open { background: #f3e5f5; color: #7b1fa2; }
+    .badge-cat { background: #e8f5e9; color: #388e3c; }
+    .toggle-icon {
+        font-size: 20px;
+        color: #667eea;
+        transition: transform 0.3s;
+    }
+    .question-card.open .toggle-icon {
+        transform: rotate(180deg);
+    }
+    .question-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+    }
+    .question-card.open .question-body {
+        max-height: 1000px;
+    }
+    .body-content {
+        padding: 0 22px 22px 22px;
+    }
+    .options {
+        list-style: none;
+        margin: 12px 0;
+    }
+    .options li {
+        padding: 10px 14px;
+        background: #f8f9fb;
+        margin-bottom: 6px;
+        border-radius: 8px;
+        font-size: 14px;
+        border-left: 3px solid #d1d9e6;
+    }
+    .options li.correct {
+        background: #e8f5e9;
+        border-left-color: #4caf50;
+        font-weight: 600;
+        color: #2e7d32;
+    }
+    .answer-section {
+        margin-top: 15px;
+        padding: 15px;
+        background: #f0f7ff;
+        border-left: 4px solid #2196f3;
+        border-radius: 6px;
+    }
+    .answer-section h4 {
+        font-size: 13px;
+        color: #1976d2;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .answer-section p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #37474f;
+    }
+    .lang-en { display: none; }
+    body.en .lang-zh { display: none; }
+    body.en .lang-en { display: block; }
+    body.en .lang-en.inline { display: inline; }
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        padding: 25px;
+        background: #fafbfc;
+        border-bottom: 1px solid #e8ecf1;
+    }
+    .stat-box {
+        background: white;
+        padding: 18px;
+        border-radius: 10px;
+        text-align: center;
+        border: 1px solid #e8ecf1;
+    }
+    .stat-num {
+        font-size: 28px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .stat-label {
+        font-size: 12px;
+        color: #7a8a9a;
+        margin-top: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .actions {
+        display: flex;
+        gap: 10px;
+        padding: 20px 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+        background: #fafbfc;
+        border-top: 1px solid #e8ecf1;
+    }
+    .action-btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.2s;
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    .btn-secondary {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    @media (max-width: 600px) {
+        .header h1 { font-size: 22px; }
+        .question-header { padding: 14px; }
+        .q-title { font-size: 14px; }
+        .body-content { padding: 0 14px 16px 14px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>
+            <span class="lang-zh">🍳 廚師職位面試篩選題庫</span>
+            <span class="lang-en">🍳 Chef Position Interview Question Bank</span>
+        </h1>
+        <p>
+            <span class="lang-zh">食物安全 ・ 廚房操作 ・ 應變能力 ・ 衛生意識</span>
+            <span class="lang-en">Food Safety · Kitchen Operations · Problem Solving · Hygiene</span>
+        </p>
+    </div>
+
+    <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('zh')">🇭🇰 中文</button>
+        <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <div class="stat-num">30</div>
+            <div class="stat-label"><span class="lang-zh">總題目</span><span class="lang-en">Total Questions</span></div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">15</div>
+            <div class="stat-label"><span class="lang-zh">選擇題</span><span class="lang-en">Multiple Choice</span></div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">10</div>
+            <div class="stat-label"><span class="lang-zh">情境題</span><span class="lang-en">Situational</span></div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">5</div>
+            <div class="stat-label"><span class="lang-zh">開放題</span><span class="lang-en">Open-ended</span></div>
+        </div>
+    </div>
+
+    <div class="category-tabs">
+        <button class="cat-btn active" onclick="filterCat('all')"><span class="lang-zh">全部</span><span class="lang-en">All</span></button>
+        <button class="cat-btn" onclick="filterCat('safety')"><span class="lang-zh">食物安全</span><span class="lang-en">Food Safety</span></button>
+        <button class="cat-btn" onclick="filterCat('hygiene')"><span class="lang-zh">個人衛生</span><span class="lang-en">Personal Hygiene</span></button>
+        <button class="cat-btn" onclick="filterCat('operation')"><span class="lang-zh">廚房操作</span><span class="lang-en">Kitchen Ops</span></button>
+        <button class="cat-btn" onclick="filterCat('emergency')"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></button>
+        <button class="cat-btn" onclick="filterCat('experience')"><span class="lang-zh">經驗背景</span><span class="lang-en">Experience</span></button>
+    </div>
+
+    <div class="questions-list" id="questionsList">
+
+        <!-- Q1 -->
+        <div class="question-card" data-cat="safety" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">01</div>
+                <div class="q-title">
+                    <span class="lang-zh">煮熟的食物應喺幾耐時間內由 60°C 降到 4°C 以下？</span>
+                    <span class="lang-en">Cooked food should be cooled from 60°C to below 4°C within how long?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">食物安全</span><span class="lang-en">Safety</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 1 小時</li>
+                        <li>B. 2 小時</li>
+                        <li>C. 4 小時</li>
+                        <li class="correct">D. 6 小時 ✓</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. 1 hour</li>
+                        <li>B. 2 hours</li>
+                        <li>C. 4 hours</li>
+                        <li class="correct">D. 6 hours ✓</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">根據食環署指引，熟食應於 6 小時內由 60°C 降至 4°C 以下，當中由 60°C 降至 20°C 應於 2 小時內完成。</span>
+                            <span class="lang-en">According to FEHD guidelines, cooked food should be cooled from 60°C to below 4°C within 6 hours, with the 60°C–20°C stage completed within 2 hours.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card" data-cat="safety" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">02</div>
+                <div class="q-title">
+                    <span class="lang-zh">「危險溫度區」(Danger Zone) 嘅範圍係？</span>
+                    <span class="lang-en">What is the temperature range of the "Danger Zone"?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">食物安全</span><span class="lang-en">Safety</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 0°C – 30°C</li>
+                        <li class="correct">B. 4°C – 60°C ✓</li>
+                        <li>C. 10°C – 50°C</li>
+                        <li>D. 20°C – 80°C</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. 0°C – 30°C</li>
+                        <li class="correct">B. 4°C – 60°C ✓</li>
+                        <li>C. 10°C – 50°C</li>
+                        <li>D. 20°C – 80°C</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">4°C 至 60°C 係細菌最容易繁殖嘅溫度範圍，食物喺呢個範圍停留時間應越短越好。</span>
+                            <span class="lang-en">Bacteria multiply rapidly between 4°C and 60°C. Food should spend as little time as possible in this range.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-card" data-cat="hygiene" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">03</div>
+                <div class="q-title">
+                    <span class="lang-zh">正確洗手最少需要幾耐時間？</span>
+                    <span class="lang-en">How long should proper hand washing take at minimum?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">個人衛生</span><span class="lang-en">Hygiene</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 5 秒</li>
+                        <li>B. 10 秒</li>
+                        <li class="correct">C. 至少 20 秒 ✓</li>
+                        <li>D. 唔需要計時，沖一沖就得</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. 5 seconds</li>
+                        <li>B. 10 seconds</li>
+                        <li class="correct">C. At least 20 seconds ✓</li>
+                        <li>D. No need to time, a quick rinse is fine</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">用肥皂搓洗最少 20 秒，並要留意指縫、指甲、手腕等位置。</span>
+                            <span class="lang-en">Scrub with soap for at least 20 seconds, paying attention to fingertips, between fingers, nails, and wrists.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card" data-cat="safety" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">04</div>
+                <div class="q-title">
+                    <span class="lang-zh">處理生肉同熟食應該點樣做先至最安全？</span>
+                    <span class="lang-en">What is the safest way to handle raw meat and cooked food?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">食物安全</span><span class="lang-en">Safety</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 用同一個砧板，但每次用完沖一沖水</li>
+                        <li class="correct">B. 用唔同顏色嘅砧板及刀具分開處理 ✓</li>
+                        <li>C. 先處理熟食，再處理生肉</li>
+                        <li>D. 一齊處理可以慳時間</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. Use the same board, just rinse between uses</li>
+                        <li class="correct">B. Use color-coded boards and knives for separation ✓</li>
+                        <li>C. Handle cooked food first, then raw meat</li>
+                        <li>D. Handle them together to save time</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">使用顏色分類嘅砧板（例如紅色生肉、綠色蔬菜、黃色熟食）可以有效防止交叉污染。</span>
+                            <span class="lang-en">Color-coded boards (e.g., red for raw meat, green for vegetables, yellow for cooked food) prevent cross-contamination effectively.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-card" data-cat="safety" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">05</div>
+                <div class="q-title">
+                    <span class="lang-zh">雞肉嘅中心溫度要達到幾度先算煮熟？</span>
+                    <span class="lang-en">What internal temperature must chicken reach to be considered fully cooked?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">食物安全</span><span class="lang-en">Safety</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 60°C</li>
+                        <li>B. 65°C</li>
+                        <li class="correct">C. 75°C 或以上 ✓</li>
+                        <li>D. 100°C</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. 60°C</li>
+                        <li>B. 65°C</li>
+                        <li class="correct">C. 75°C or above ✓</li>
+                        <li>D. 100°C</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">家禽類食物嘅中心溫度必須達到 75°C 並維持最少 30 秒，先至可以殺死沙門氏菌等病原體。</span>
+                            <span class="lang-en">Poultry must reach an internal temperature of at least 75°C for 30 seconds to kill pathogens like Salmonella.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-card" data-cat="hygiene" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">06</div>
+                <div class="q-title">
+                    <span class="lang-zh">以下邊個情況之後一定要重新洗手？</span>
+                    <span class="lang-en">In which situation must you definitely re-wash your hands?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">個人衛生</span><span class="lang-en">Hygiene</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 處理生肉之後</li>
+                        <li>B. 打噴嚏或者咳嗽之後</li>
+                        <li>C. 去完洗手間之後</li>
+                        <li class="correct">D. 以上全部 ✓</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. After handling raw meat</li>
+                        <li>B. After sneezing or coughing</li>
+                        <li>C. After using the toilet</li>
+                        <li class="correct">D. All of the above ✓</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">任何可能令手部受到污染嘅情況之後都必須重新洗手，呢個係最基本嘅食物安全要求。</span>
+                            <span class="lang-en">Hands must be washed after any potential contamination — this is a fundamental food safety requirement.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-card" data-cat="safety" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">07</div>
+                <div class="q-title">
+                    <span class="lang-zh">凍肉解凍最安全嘅方法係？</span>
+                    <span class="lang-en">What is the safest method to thaw frozen meat?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">食物安全</span><span class="lang-en">Safety</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 室溫放一晚</li>
+                        <li class="correct">B. 放雪櫃下層慢慢解凍 ✓</li>
+                        <li>C. 用熱水浸</li>
+                        <li>D. 放窗邊曬太陽</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. Leave at room temperature overnight</li>
+                        <li class="correct">B. Thaw slowly in the lower fridge compartment ✓</li>
+                        <li>C. Soak in hot water</li>
+                        <li>D. Place by the window in sunlight</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">最安全係放雪櫃慢慢解凍。趕時間可以用密封袋浸冷水或微波爐解凍，但解凍後要立即烹煮。</span>
+                            <span class="lang-en">Refrigerator thawing is safest. If urgent, use sealed bag in cold water or microwave, but cook immediately after.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-card" data-cat="hygiene" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">08</div>
+                <div class="q-title">
+                    <span class="lang-zh">廚師如果手指割傷咗，應該點處理先可以繼續工作？</span>
+                    <span class="lang-en">If a chef cuts their finger, how should they handle it before continuing work?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">個人衛生</span><span class="lang-en">Hygiene</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 用紙巾包住繼續做</li>
+                        <li>B. 唔理佢，繼續做</li>
+                        <li class="correct">C. 消毒、貼防水膠布、再戴手套 ✓</li>
+                        <li>D. 即刻收工返屋企</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. Wrap with tissue and continue</li>
+                        <li>B. Ignore it and continue</li>
+                        <li class="correct">C. Disinfect, apply waterproof bandage, then wear gloves ✓</li>
+                        <li>D. Stop working immediately and go home</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">傷口必須完全覆蓋以防細菌（如金黃葡萄球菌）污染食物，並建議使用顯眼顏色嘅膠布（藍色），方便發現脫落。</span>
+                            <span class="lang-en">Wounds must be fully covered to prevent contamination (e.g., Staphylococcus). Use brightly colored (blue) bandages so they're easy to spot if they fall off.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-card" data-cat="operation" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">09</div>
+                <div class="q-title">
+                    <span class="lang-zh">「先入先出」(FIFO) 原則喺廚房入面係指？</span>
+                    <span class="lang-en">What does the "FIFO" principle mean in a kitchen?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">廚房操作</span><span class="lang-en">Ops</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 先到嘅客人先做菜</li>
+                        <li class="correct">B. 先入庫存嘅食材先用 ✓</li>
+                        <li>C. 先煮好嘅食物先食</li>
+                        <li>D. 先返工嘅人先收工</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. First customer in, first served</li>
+                        <li class="correct">B. First ingredients in, first to be used ✓</li>
+                        <li>C. First cooked, first eaten</li>
+                        <li>D. First in to work, first to leave</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">FIFO (First In, First Out) 即係先入庫嘅食材要先用，可以避免食材過期同浪費。</span>
+                            <span class="lang-en">FIFO (First In, First Out) means using older stock first to prevent expiry and waste.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-card" data-cat="operation" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">10</div>
+                <div class="q-title">
+                    <span class="lang-zh">雪櫃溫度應該維持喺幾多度？</span>
+                    <span class="lang-en">What temperature should a refrigerator be maintained at?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">廚房操作</span><span class="lang-en">Ops</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 0°C 或以下</li>
+                        <li class="correct">B. 4°C 或以下 ✓</li>
+                        <li>C. 10°C 左右</li>
+                        <li>D. 15°C 左右</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. 0°C or below</li>
+                        <li class="correct">B. 4°C or below ✓</li>
+                        <li>C. Around 10°C</li>
+                        <li>D. Around 15°C</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">冷藏雪櫃應維持 4°C 或以下，冷凍櫃 (Freezer) 應維持 -18°C 或以下。應每日紀錄溫度。</span>
+                            <span class="lang-en">Chiller should be 4°C or below; freezer should be -18°C or below. Daily temperature logs are recommended.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-card" data-cat="safety" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">11</div>
+                <div class="q-title">
+                    <span class="lang-zh">以下邊樣食物中毒最常見係由生雞蛋引起？</span>
+                    <span class="lang-en">Which type of food poisoning is most commonly caused by raw eggs?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">食物安全</span><span class="lang-en">Safety</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 大腸桿菌 (E. coli)</li>
+                        <li class="correct">B. 沙門氏菌 (Salmonella) ✓</li>
+                        <li>C. 諾如病毒 (Norovirus)</li>
+                        <li>D. 肉毒桿菌 (Botulism)</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. E. coli</li>
+                        <li class="correct">B. Salmonella ✓</li>
+                        <li>C. Norovirus</li>
+                        <li>D. Botulism</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">沙門氏菌常見於生雞蛋同未煮熟嘅家禽。處理後必須徹底洗手同消毒接觸面。</span>
+                            <span class="lang-en">Salmonella is commonly found in raw eggs and undercooked poultry. Always wash hands and sanitize surfaces after handling.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question-card" data-cat="hygiene" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">12</div>
+                <div class="q-title">
+                    <span class="lang-zh">廚師喺以下邊種情況下最唔應該返工？</span>
+                    <span class="lang-en">In which situation should a chef NOT come to work?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">個人衛生</span><span class="lang-en">Hygiene</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 輕微頭痛</li>
+                        <li>B. 腳趾受傷</li>
+                        <li class="correct">C. 嘔吐、腹瀉、發燒 ✓</li>
+                        <li>D. 失眠</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. Mild headache</li>
+                        <li>B. Toe injury</li>
+                        <li class="correct">C. Vomiting, diarrhea, fever ✓</li>
+                        <li>D. Insomnia</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">出現腸胃炎症狀必須停工，至少喺最後一次症狀消失後 48 小時先可以返工，並要通知主管。</span>
+                            <span class="lang-en">Gastroenteritis symptoms require time off — at least 48 hours after the last symptom — and the supervisor must be informed.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="question-card" data-cat="operation" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">13</div>
+                <div class="q-title">
+                    <span class="lang-zh">HACCP 嘅意思係咩？</span>
+                    <span class="lang-en">What does HACCP stand for?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">廚房操作</span><span class="lang-en">Ops</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 一種烹飪手法</li>
+                        <li class="correct">B. 危害分析及關鍵控制點 (食物安全管理系統) ✓</li>
+                        <li>C. 一個廚具品牌</li>
+                        <li>D. 香港餐飲協會嘅簡稱</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. A cooking technique</li>
+                        <li class="correct">B. Hazard Analysis and Critical Control Points (Food Safety System) ✓</li>
+                        <li>C. A kitchen equipment brand</li>
+                        <li>D. Hong Kong Catering Association acronym</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">HACCP 係國際公認嘅食物安全管理系統，透過識別、評估同控制食物安全危害嚟確保食品安全。</span>
+                            <span class="lang-en">HACCP is an internationally recognized food safety management system that identifies, evaluates and controls food safety hazards.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="question-card" data-cat="safety" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">14</div>
+                <div class="q-title">
+                    <span class="lang-zh">食物喺雪櫃存放時應該點擺放？</span>
+                    <span class="lang-en">How should food be arranged when stored in the refrigerator?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">食物安全</span><span class="lang-en">Safety</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 生肉放上層、熟食放底層</li>
+                        <li class="correct">B. 熟食放上層、生肉放底層 ✓</li>
+                        <li>C. 隨便擺放，有位就得</li>
+                        <li>D. 全部食材都唔好封口，等佢透氣</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. Raw meat on top, cooked food on bottom</li>
+                        <li class="correct">B. Cooked food on top, raw meat on bottom ✓</li>
+                        <li>C. Place anywhere there's space</li>
+                        <li>D. Leave everything uncovered for ventilation</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">熟食放上層、生肉放底層可以防止生肉嘅汁水滴落污染熟食。所有食物應加蓋或包好。</span>
+                            <span class="lang-en">Cooked food on top prevents raw meat juices from dripping onto it. All food should be covered or wrapped.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="question-card" data-cat="operation" data-type="mc">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">15</div>
+                <div class="q-title">
+                    <span class="lang-zh">廚房入面點樣處理用過嘅食油最環保同合法？</span>
+                    <span class="lang-en">What is the most eco-friendly and legal way to dispose of used cooking oil?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-mc"><span class="lang-zh">選擇</span><span class="lang-en">MC</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">廚房操作</span><span class="lang-en">Ops</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <ul class="options lang-zh">
+                        <li>A. 倒落渠</li>
+                        <li>B. 倒落垃圾桶</li>
+                        <li class="correct">C. 收集起再交俾持牌回收商 ✓</li>
+                        <li>D. 翻渣再炸幾次先掉</li>
+                    </ul>
+                    <ul class="options lang-en">
+                        <li>A. Pour down the drain</li>
+                        <li>B. Throw in the trash bin</li>
+                        <li class="correct">C. Collect and hand to licensed recycler ✓</li>
+                        <li>D. Reuse for several more rounds first</li>
+                    </ul>
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">答案解析</span><span class="lang-en">Explanation</span></h4>
+                        <p>
+                            <span class="lang-zh">廢食油必須交俾環保署註冊嘅持牌回收商，倒落渠係違法行為，會被檢控。</span>
+                            <span class="lang-en">Waste oil must be given to EPD-registered licensed recyclers. Pouring it down the drain is illegal and prosecutable.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q16 - Situational -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">16</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：你喺出餐高峰期發現一碟啱啱出嘅菜入面有頭髮，你會點處理？</span>
+                    <span class="lang-en">Situation: During peak service, you spot a hair in a dish about to go out. What would you do?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① 立即停止出餐，唔可以將碟菜送出去<br>
+                            ② 即時通知主廚或主管<br>
+                            ③ 重新製作該道菜<br>
+                            ④ 檢查係邊個位置出問題（廚帽、口罩有冇戴好）<br>
+                            ⑤ 提醒同事及加強自我檢查<br>
+                            ⚠️ 紅旗答案：「將頭髮拎走然後出菜」、「無人見到就算」</span>
+                            <span class="lang-en">① Immediately stop the dish from going out<br>
+                            ② Notify head chef or supervisor right away<br>
+                            ③ Remake the dish<br>
+                            ④ Check the source (hat, mask compliance)<br>
+                            ⑤ Remind colleagues and reinforce self-checks<br>
+                            ⚠️ Red flag answers: "Just pick out the hair and serve" / "If no one saw, it's fine"</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">17</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：你發現同事用切過生雞肉嘅刀直接切沙律菜，你會點做？</span>
+                    <span class="lang-en">Situation: You see a colleague using the same knife from raw chicken to cut salad vegetables. What do you do?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① 即刻禮貌咁制止同事，解釋會交叉污染<br>
+                            ② 將已經切過嘅沙律菜棄置<br>
+                            ③ 用消毒過嘅新刀同砧板重做<br>
+                            ④ 提醒大家正確使用顏色分類器具<br>
+                            ⑤ 如情況嚴重，要向主管報告<br>
+                            💡 體現：團隊合作、尊重同事、堅守原則</span>
+                            <span class="lang-en">① Politely stop the colleague and explain cross-contamination risk<br>
+                            ② Discard the already-cut salad<br>
+                            ③ Redo with sanitized knife and board<br>
+                            ④ Remind team about color-coded equipment<br>
+                            ⑤ Report to supervisor if serious<br>
+                            💡 Demonstrates: teamwork, respect, principles</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">18</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：客人話食完你煮嘅嘢之後肚痛，主管問你有冇做錯，你點答？</span>
+                    <span class="lang-en">Situation: A customer claims they got stomach pain after eating your dish. Your supervisor asks you about it. How do you respond?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① 保持冷靜，唔諉過於人<br>
+                            ② 詳細回憶當日嘅製作流程同食材狀況<br>
+                            ③ 主動配合調查（保留樣本、記錄溫度）<br>
+                            ④ 檢視個人衛生有冇做足<br>
+                            ⑤ 配合公司向客人致歉同跟進<br>
+                            ⚠️ 紅旗答案：「肯定唔關我事」、「一定係客人有問題」</span>
+                            <span class="lang-en">① Stay calm and don't deflect blame<br>
+                            ② Recall preparation process and ingredient condition<br>
+                            ③ Actively cooperate with investigation (samples, temperature logs)<br>
+                            ④ Review own hygiene compliance<br>
+                            ⑤ Cooperate with company response to customer<br>
+                            ⚠️ Red flag: "Definitely not my fault" / "It must be the customer"</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">19</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：廚房油鑊起火，你會點處理？</span>
+                    <span class="lang-en">Situation: An oil fire breaks out in the kitchen. What would you do?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① <strong>絕對唔可以用水淋</strong>（會引致爆炸）<br>
+                            ② 立即關掉爐火及氣源<br>
+                            ③ 用鑊蓋或濕毛巾蓋住隔絕氧氣<br>
+                            ④ 用乾粉滅火筒或滅火氈<br>
+                            ⑤ 火勢失控時即刻通知所有人疏散及報警<br>
+                            💡 安全意識係廚師最基本嘅要求</span>
+                            <span class="lang-en">① <strong>NEVER use water</strong> (causes explosion)<br>
+                            ② Turn off heat and gas immediately<br>
+                            ③ Cover with lid or damp cloth to cut oxygen<br>
+                            ④ Use dry powder extinguisher or fire blanket<br>
+                            ⑤ If uncontrollable, evacuate everyone and call 999<br>
+                            💡 Safety awareness is fundamental for any chef</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">20</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：客人因食物敏感問你某道菜有冇花生，但你唔肯定，你會點答？</span>
+                    <span class="lang-en">Situation: A customer with food allergies asks if a dish contains peanuts, but you're not sure. How do you respond?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① <strong>絕對唔可以「估計」答客人</strong><br>
+                            ② 即刻檢查所有食材標籤同醬汁成分<br>
+                            ③ 同主廚確認製作過程<br>
+                            ④ 考慮交叉污染嘅可能（同一鑊、同一刀）<br>
+                            ⑤ 如果唔能夠百分百確定，要清楚同客人講<br>
+                            ⚠️ 食物敏感可以致命，誠實比銷售重要</span>
+                            <span class="lang-en">① <strong>NEVER guess when answering</strong><br>
+                            ② Check all ingredient labels and sauces<br>
+                            ③ Confirm with head chef on preparation<br>
+                            ④ Consider cross-contamination (same wok/knife)<br>
+                            ⑤ If not 100% certain, inform customer honestly<br>
+                            ⚠️ Allergies can be fatal — honesty over sales</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q21 -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">21</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：你發現雪櫃故障，溫度升到 12°C 已經幾個鐘，入面啲食材點處理？</span>
+                    <span class="lang-en">Situation: You find the fridge has malfunctioned, sitting at 12°C for several hours. How do you handle the food inside?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① 立即通知主管，唔可以擅自決定<br>
+                            ② 評估食物喺危險溫度區停留嘅時間<br>
+                            ③ 超過 4 小時嘅高風險食物（生熟肉、奶製品）應棄置<br>
+                            ④ 將仍然安全嘅食材轉移到其他雪櫃<br>
+                            ⑤ 安排維修同記錄事件<br>
+                            💡 「寧願掉，唔好賭」嘅原則</span>
+                            <span class="lang-en">① Notify supervisor immediately, don't decide alone<br>
+                            ② Assess time spent in danger zone<br>
+                            ③ Discard high-risk foods (meat/dairy) over 4 hours<br>
+                            ④ Move safe items to other fridges<br>
+                            ⑤ Arrange repair and document incident<br>
+                            💡 Principle: "When in doubt, throw it out"</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q22 -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">22</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：新嚟嘅學徒做嘢慢又經常做錯，你係資深廚師會點處理？</span>
+                    <span class="lang-en">Situation: A new apprentice works slowly and makes frequent mistakes. As a senior chef, how would you handle it?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① 保持耐性，記住自己都係由零開始<br>
+                            ② 私下溝通了解佢嘅困難<br>
+                            ③ 分步驟示範同講解<br>
+                            ④ 設定可達到嘅目標，循序漸進<br>
+                            ⑤ 多啲鼓勵同正面回饋<br>
+                            💡 體現領導力同團隊建設能力</span>
+                            <span class="lang-en">① Be patient — remember you started from zero too<br>
+                            ② Talk privately to understand their challenges<br>
+                            ③ Demonstrate step by step<br>
+                            ④ Set achievable goals progressively<br>
+                            ⑤ Provide encouragement and positive feedback<br>
+                            💡 Shows leadership and team-building ability</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q23 -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">23</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：晚市突然爆滿，訂單比平時多一倍，你會點安排廚房工作？</span>
+                    <span class="lang-en">Situation: Dinner service is suddenly packed, with double the usual orders. How would you organize kitchen work?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① 保持冷靜，唔可以慌亂<br>
+                            ② 同主廚協調分工，每人專注一個崗位<br>
+                            ③ 將相同嘅訂單合併處理（batching）<br>
+                            ④ 預先準備常見配料以加快出餐<br>
+                            ⑤ 即使忙都絕對唔可以犧牲食物質素同安全<br>
+                            ⑥ 同樓面保持溝通管理客人期望</span>
+                            <span class="lang-en">① Stay calm, don't panic<br>
+                            ② Coordinate with head chef, each focuses on a station<br>
+                            ③ Batch similar orders together<br>
+                            ④ Pre-prep common items to speed up<br>
+                            ⑤ Never sacrifice quality or safety even when busy<br>
+                            ⑥ Communicate with floor staff to manage expectations</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q24 -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">24</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：客人投訴牛扒煮得太老，但你覺得係跟正確流程煮嘅，點處理？</span>
+                    <span class="lang-en">Situation: A customer complains the steak is overcooked, but you cooked it correctly. How do you handle this?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① 客人為先，唔好同客人爭拗<br>
+                            ② 主動願意重做一份合心意嘅<br>
+                            ③ 詢問客人想要嘅熟度（rare/medium/well done）<br>
+                            ④ 內部反思係咪溝通有誤（樓面落單時冇溝通好）<br>
+                            ⑤ 將事件當作改善服務嘅機會<br>
+                            💡 服務態度同專業同樣重要</span>
+                            <span class="lang-en">① Customer first — don't argue<br>
+                            ② Proactively offer to redo it<br>
+                            ③ Ask their preferred doneness (rare/medium/well done)<br>
+                            ④ Internally check if there was a communication gap with floor staff<br>
+                            ⑤ Treat as opportunity to improve<br>
+                            💡 Service attitude is as important as skill</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q25 -->
+        <div class="question-card" data-cat="emergency" data-type="sit">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">25</div>
+                <div class="q-title">
+                    <span class="lang-zh">情境題：你發現主管要求嘅做法可能違反食物安全規例，你會點做？</span>
+                    <span class="lang-en">Situation: You realize your supervisor's instruction may violate food safety regulations. What do you do?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-sit"><span class="lang-zh">情境</span><span class="lang-en">Situational</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">應變處理</span><span class="lang-en">Emergency</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">理想答案要點</span><span class="lang-en">Ideal Answer Points</span></h4>
+                        <p>
+                            <span class="lang-zh">① 私下、有禮貌咁向主管表達擔憂<br>
+                            ② 引用具體規例（食環署指引）作根據<br>
+                            ③ 提出符合規例嘅替代方案<br>
+                            ④ 如主管堅持，可以向更高層反映<br>
+                            ⑤ 保留證據（相片、文字記錄）<br>
+                            💡 體現原則性同職業道德，但又識得處理人際關係</span>
+                            <span class="lang-en">① Raise concerns privately and politely<br>
+                            ② Cite specific regulations (FEHD guidelines)<br>
+                            ③ Suggest compliant alternatives<br>
+                            ④ Escalate to higher management if persisting<br>
+                            ⑤ Keep evidence (photos, written records)<br>
+                            💡 Shows integrity and professional ethics with diplomacy</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q26 - Open -->
+        <div class="question-card" data-cat="experience" data-type="open">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">26</div>
+                <div class="q-title">
+                    <span class="lang-zh">開放題：請介紹一下你最擅長嘅菜系同代表作。</span>
+                    <span class="lang-en">Open: Please introduce your specialty cuisine and signature dish.</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-open"><span class="lang-zh">開放</span><span class="lang-en">Open</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">經驗背景</span><span class="lang-en">Experience</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">評分標準</span><span class="lang-en">Scoring Criteria</span></h4>
+                        <p>
+                            <span class="lang-zh">⭐ 能清楚講出菜系特色及自己嘅技術<br>
+                            ⭐ 對食材、調味、火候有深入了解<br>
+                            ⭐ 能講出代表作嘅獨特之處<br>
+                            ⭐ 表達自信但唔自大<br>
+                            ⭐ 對烹飪有熱情</span>
+                            <span class="lang-en">⭐ Clear articulation of cuisine and skill<br>
+                            ⭐ Deep knowledge of ingredients, seasoning, heat<br>
+                            ⭐ Distinct features of signature dish<br>
+                            ⭐ Confident but not arrogant<br>
+                            ⭐ Genuine passion for cooking</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q27 -->
+        <div class="question-card" data-cat="experience" data-type="open">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">27</div>
+                <div class="q-title">
+                    <span class="lang-zh">開放題：講一次你工作上遇到嘅最大挑戰，你係點克服嘅？</span>
+                    <span class="lang-en">Open: Describe the biggest challenge you've faced at work and how you overcame it.</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-open"><span class="lang-zh">開放</span><span class="lang-en">Open</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">經驗背景</span><span class="lang-en">Experience</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">評分標準</span><span class="lang-en">Scoring Criteria</span></h4>
+                        <p>
+                            <span class="lang-zh">⭐ 用 STAR 結構講述（情境-任務-行動-結果）<br>
+                            ⭐ 挑戰具體、有真實感<br>
+                            ⭐ 展現解難能力同學習態度<br>
+                            ⭐ 能總結經驗同改進<br>
+                            ⚠️ 警號：將困難全部歸咎於他人</span>
+                            <span class="lang-en">⭐ Uses STAR structure (Situation-Task-Action-Result)<br>
+                            ⭐ Specific and authentic challenge<br>
+                            ⭐ Shows problem-solving and learning attitude<br>
+                            ⭐ Reflects on lessons learned<br>
+                            ⚠️ Warning: Blames others entirely</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q28 -->
+        <div class="question-card" data-cat="experience" data-type="open">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">28</div>
+                <div class="q-title">
+                    <span class="lang-zh">開放題：點解你想加入我哋嘅餐廳？對未來有咩期望？</span>
+                    <span class="lang-en">Open: Why do you want to join our restaurant, and what are your future expectations?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-open"><span class="lang-zh">開放</span><span class="lang-en">Open</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">經驗背景</span><span class="lang-en">Experience</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">評分標準</span><span class="lang-en">Scoring Criteria</span></h4>
+                        <p>
+                            <span class="lang-zh">⭐ 對公司有事先了解<br>
+                            ⭐ 動機明確（職業發展、認同理念等）<br>
+                            ⭐ 期望合理同實際<br>
+                            ⭐ 願意長期發展<br>
+                            ⚠️ 警號：只關心薪金、福利，對工作冇熱情</span>
+                            <span class="lang-en">⭐ Has researched the company<br>
+                            ⭐ Clear motivation (career, alignment with values)<br>
+                            ⭐ Reasonable, realistic expectations<br>
+                            ⭐ Open to long-term commitment<br>
+                            ⚠️ Warning: Only cares about pay/benefits, no passion</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q29 -->
+        <div class="question-card" data-cat="experience" data-type="open">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">29</div>
+                <div class="q-title">
+                    <span class="lang-zh">開放題：你點樣保持自己對烹飪嘅熱情同學習新嘢？</span>
+                    <span class="lang-en">Open: How do you maintain your passion for cooking and continue learning?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-open"><span class="lang-zh">開放</span><span class="lang-en">Open</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">經驗背景</span><span class="lang-en">Experience</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">評分標準</span><span class="lang-en">Scoring Criteria</span></h4>
+                        <p>
+                            <span class="lang-zh">⭐ 有具體嘅學習途徑（書、影片、課程、外出試菜）<br>
+                            ⭐ 願意嘗試新菜式或新技巧<br>
+                            ⭐ 與同行交流互動<br>
+                            ⭐ 持續進修嘅態度（如食物安全證書、進修課程）<br>
+                            💡 反映成長心態 (Growth Mindset)</span>
+                            <span class="lang-en">⭐ Specific learning channels (books, videos, courses, dining out)<br>
+                            ⭐ Open to new dishes or techniques<br>
+                            ⭐ Networks with industry peers<br>
+                            ⭐ Pursues certifications (food safety, advanced courses)<br>
+                            💡 Reflects Growth Mindset</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q30 -->
+        <div class="question-card" data-cat="experience" data-type="open">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="q-number">30</div>
+                <div class="q-title">
+                    <span class="lang-zh">開放題：如果俾你重新設計一道菜俾我哋餐廳嘅菜單，你會點做？</span>
+                    <span class="lang-en">Open: If you could design a new dish for our menu, what would you create and why?</span>
+                </div>
+                <div class="q-meta">
+                    <span class="badge badge-type-open"><span class="lang-zh">開放</span><span class="lang-en">Open</span></span>
+                    <span class="badge badge-cat"><span class="lang-zh">經驗背景</span><span class="lang-en">Experience</span></span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="question-body">
+                <div class="body-content">
+                    <div class="answer-section">
+                        <h4><span class="lang-zh">評分標準</span><span class="lang-en">Scoring Criteria</span></h4>
+                        <p>
+                            <span class="lang-zh">⭐ 有創意，但又貼近餐廳定位<br>
+                            ⭐ 考慮成本、季節性食材<br>
+                            ⭐ 有清晰嘅味道層次同賣相構思<br>
+                            ⭐ 考慮目標客戶群<br>
+                            ⭐ 能講解技術上嘅可行性<br>
+                            💡 呢題可以分辨「廚師匠人」同「廚師創作人」嘅分別</span>
+                            <span class="lang-en">⭐ Creative yet aligned with restaurant concept<br>
+                            ⭐ Considers cost and seasonal ingredients<br>
+                            ⭐ Clear flavor profile and presentation<br>
+                            ⭐ Considers target customers<br>
+                            ⭐ Explains technical feasibility<br>
+                            💡 Distinguishes "craftsman" from "creator" chef</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <button class="action-btn btn-primary" onclick="expandAll()">
+            <span class="lang-zh">📖 展開全部</span><span class="lang-en">📖 Expand All</span>
+        </button>
+        <button class="action-btn btn-secondary" onclick="collapseAll()">
+            <span class="lang-zh">📕 收起全部</span><span class="lang-en">📕 Collapse All</span>
+        </button>
+        <button class="action-btn btn-secondary" onclick="window.print()">
+            <span class="lang-zh">🖨️ 列印</span><span class="lang-en">🖨️ Print</span>
+        </button>
+    </div>
+</div>
+
+<script>
+    function setLang(lang) {
+        document.body.classList.toggle('en', lang === 'en');
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+
+    function toggleCard(header) {
+        header.parentElement.classList.toggle('open');
+    }
+
+    function expandAll() {
+        document.querySelectorAll('.question-card').forEach(c => c.classList.add('open'));
+    }
+
+    function collapseAll() {
+        document.querySelectorAll('.question-card').forEach(c => c.classList.remove('open'));
+    }
+
+    function filterCat(cat) {
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.closest('.cat-btn').classList.add('active');
+        document.querySelectorAll('.question-card').forEach(card => {
+            if (cat === 'all' || card.dataset.cat === cat) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>
